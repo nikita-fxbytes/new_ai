@@ -1,0 +1,691 @@
+{
+  "schemaVersion": "v1",
+  "projectId": "AI Model Implementation",
+  "databaseType": "PostgreSQL",
+  "orm": "TypeORM",
+  "tables": [
+    {
+      "name": "users",
+      "description": "User accounts with authentication and profile information",
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "isNullable": false,
+          "isPrimaryKey": true,
+          "isUnique": true,
+          "defaultValue": "uuid_generate_v4()",
+          "description": "Primary key"
+        },
+        {
+          "name": "email",
+          "type": "VARCHAR(255)",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isUnique": true,
+          "description": "User email for authentication"
+        },
+        {
+          "name": "password_hash",
+          "type": "VARCHAR(255)",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isUnique": false,
+          "description": "Bcrypt hashed password"
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(20)",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isUnique": false,
+          "defaultValue": "'active'",
+          "checkConstraint": "status IN ('active', 'inactive', 'suspended', 'banned')",
+          "description": "Account status"
+        },
+        {
+          "name": "email_verified",
+          "type": "BOOLEAN",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isUnique": false,
+          "defaultValue": "false"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isUnique": false,
+          "defaultValue": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isUnique": false,
+          "defaultValue": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "deleted_at",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "isNullable": true,
+          "isPrimaryKey": false,
+          "isUnique": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_users_email",
+          "columns": [
+            "email"
+          ],
+          "isUnique": true,
+          "description": "Unique index for email authentication"
+        },
+        {
+          "name": "idx_users_status",
+          "columns": [
+            "status"
+          ],
+          "isUnique": false
+        },
+        {
+          "name": "idx_users_created_at",
+          "columns": [
+            "created_at"
+          ],
+          "isUnique": false
+        }
+      ]
+    },
+    {
+      "name": "roles",
+      "description": "Roles for user authorization",
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "isNullable": false,
+          "isPrimaryKey": true,
+          "isUnique": true,
+          "defaultValue": "uuid_generate_v4()",
+          "description": "Primary key"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(50)",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isUnique": true,
+          "description": "Role name"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isUnique": false,
+          "defaultValue": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isUnique": false,
+          "defaultValue": "CURRENT_TIMESTAMP"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "permissions",
+      "description": "Permissions for roles",
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "isNullable": false,
+          "isPrimaryKey": true,
+          "isUnique": true,
+          "defaultValue": "uuid_generate_v4()",
+          "description": "Primary key"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(50)",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isUnique": true,
+          "description": "Permission name"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isUnique": false,
+          "defaultValue": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isUnique": false,
+          "defaultValue": "CURRENT_TIMESTAMP"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "user_roles",
+      "description": "Many-to-many relationship between users and roles",
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "UUID",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isUnique": false,
+          "description": "Foreign key referencing users"
+        },
+        {
+          "name": "role_id",
+          "type": "UUID",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isUnique": false,
+          "description": "Foreign key referencing roles"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_user_roles_user_id",
+          "columns": [
+            "user_id"
+          ],
+          "isUnique": false
+        },
+        {
+          "name": "idx_user_roles_role_id",
+          "columns": [
+            "role_id"
+          ],
+          "isUnique": false
+        }
+      ]
+    },
+    {
+      "name": "model",
+      "description": "AI models managed in the system",
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "isNullable": false,
+          "isPrimaryKey": true,
+          "isUnique": true,
+          "defaultValue": "uuid_generate_v4()",
+          "description": "Primary key"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(255)",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isUnique": false,
+          "description": "Model name"
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "isNullable": true,
+          "isPrimaryKey": false,
+          "isUnique": false,
+          "description": "Model description"
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(20)",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isUnique": false,
+          "defaultValue": "'inactive'",
+          "checkConstraint": "status IN ('active', 'inactive', 'training', 'error')",
+          "description": "Model status"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isUnique": false,
+          "defaultValue": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isUnique": false,
+          "defaultValue": "CURRENT_TIMESTAMP"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_model_name",
+          "columns": [
+            "name"
+          ],
+          "isUnique": true,
+          "description": "Unique index for model name"
+        },
+        {
+          "name": "idx_model_status",
+          "columns": [
+            "status"
+          ],
+          "isUnique": false
+        },
+        {
+          "name": "idx_model_created_at",
+          "columns": [
+            "created_at"
+          ],
+          "isUnique": false
+        }
+      ]
+    },
+    {
+      "name": "training",
+      "description": "Training sessions for AI models",
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "isNullable": false,
+          "isPrimaryKey": true,
+          "isUnique": true,
+          "defaultValue": "uuid_generate_v4()",
+          "description": "Primary key"
+        },
+        {
+          "name": "model_id",
+          "type": "UUID",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isUnique": false,
+          "description": "Foreign key referencing model"
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(20)",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isUnique": false,
+          "defaultValue": "'pending'",
+          "checkConstraint": "status IN ('pending', 'in_progress', 'completed', 'failed')",
+          "description": "Training status"
+        },
+        {
+          "name": "parameters",
+          "type": "JSONB",
+          "isNullable": true,
+          "isPrimaryKey": false,
+          "isUnique": false,
+          "description": "Training parameters"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isUnique": false,
+          "defaultValue": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isUnique": false,
+          "defaultValue": "CURRENT_TIMESTAMP"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_training_model_id",
+          "columns": [
+            "model_id"
+          ],
+          "isUnique": false
+        },
+        {
+          "name": "idx_training_status",
+          "columns": [
+            "status"
+          ],
+          "isUnique": false
+        },
+        {
+          "name": "idx_training_created_at",
+          "columns": [
+            "created_at"
+          ],
+          "isUnique": false
+        }
+      ]
+    },
+    {
+      "name": "prediction",
+      "description": "Predictions made by AI models",
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "isNullable": false,
+          "isPrimaryKey": true,
+          "isUnique": true,
+          "defaultValue": "uuid_generate_v4()",
+          "description": "Primary key"
+        },
+        {
+          "name": "model_id",
+          "type": "UUID",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isUnique": false,
+          "description": "Foreign key referencing model"
+        },
+        {
+          "name": "input_data",
+          "type": "JSONB",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isUnique": false,
+          "description": "Input data for prediction"
+        },
+        {
+          "name": "output_data",
+          "type": "JSONB",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isUnique": false,
+          "description": "Output data from prediction"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isUnique": false,
+          "defaultValue": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isUnique": false,
+          "defaultValue": "CURRENT_TIMESTAMP"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_prediction_model_id",
+          "columns": [
+            "model_id"
+          ],
+          "isUnique": false
+        },
+        {
+          "name": "idx_prediction_created_at",
+          "columns": [
+            "created_at"
+          ],
+          "isUnique": false
+        }
+      ]
+    },
+    {
+      "name": "metrics",
+      "description": "Performance metrics of AI models",
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "isNullable": false,
+          "isPrimaryKey": true,
+          "isUnique": true,
+          "defaultValue": "uuid_generate_v4()",
+          "description": "Primary key"
+        },
+        {
+          "name": "model_id",
+          "type": "UUID",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isUnique": false,
+          "description": "Foreign key referencing model"
+        },
+        {
+          "name": "metric_name",
+          "type": "VARCHAR(255)",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isUnique": false,
+          "description": "Name of the metric"
+        },
+        {
+          "name": "value",
+          "type": "NUMERIC(19,4)",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isUnique": false,
+          "description": "Value of the metric"
+        },
+        {
+          "name": "timestamp",
+          "type": "TIMESTAMP WITH TIME ZONE",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isUnique": false,
+          "description": "Timestamp of the metric"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_metrics_model_id",
+          "columns": [
+            "model_id"
+          ],
+          "isUnique": false
+        },
+        {
+          "name": "idx_metrics_metric_name",
+          "columns": [
+            "metric_name"
+          ],
+          "isUnique": false
+        },
+        {
+          "name": "idx_metrics_timestamp",
+          "columns": [
+            "timestamp"
+          ],
+          "isUnique": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "type": "one-to-many",
+      "fromTable": "users",
+      "fromColumns": [
+        "id"
+      ],
+      "toTable": "user_roles",
+      "toColumns": [
+        "user_id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "CASCADE"
+    },
+    {
+      "type": "one-to-many",
+      "fromTable": "roles",
+      "fromColumns": [
+        "id"
+      ],
+      "toTable": "role_permissions",
+      "toColumns": [
+        "role_id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "CASCADE"
+    },
+    {
+      "type": "one-to-many",
+      "fromTable": "model",
+      "fromColumns": [
+        "id"
+      ],
+      "toTable": "training",
+      "toColumns": [
+        "model_id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "CASCADE"
+    },
+    {
+      "type": "one-to-many",
+      "fromTable": "model",
+      "fromColumns": [
+        "id"
+      ],
+      "toTable": "prediction",
+      "toColumns": [
+        "model_id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "CASCADE"
+    },
+    {
+      "type": "one-to-many",
+      "fromTable": "model",
+      "fromColumns": [
+        "id"
+      ],
+      "toTable": "metrics",
+      "toColumns": [
+        "model_id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "CASCADE"
+    }
+  ],
+  "enums": [
+    {
+      "name": "user_status",
+      "values": [
+        "active",
+        "inactive",
+        "suspended",
+        "banned"
+      ]
+    },
+    {
+      "name": "training_status",
+      "values": [
+        "pending",
+        "in_progress",
+        "completed",
+        "failed"
+      ]
+    },
+    {
+      "name": "model_status",
+      "values": [
+        "active",
+        "inactive",
+        "training",
+        "error"
+      ]
+    }
+  ],
+  "extensions": [
+    "uuid-ossp",
+    "pgcrypto",
+    "pg_trgm"
+  ],
+  "triggers": [
+    {
+      "name": "update_users_updated_at",
+      "table": "users",
+      "timing": "BEFORE UPDATE",
+      "events": [
+        "UPDATE"
+      ],
+      "definition": "NEW.updated_at = CURRENT_TIMESTAMP"
+    },
+    {
+      "name": "update_roles_updated_at",
+      "table": "roles",
+      "timing": "BEFORE UPDATE",
+      "events": [
+        "UPDATE"
+      ],
+      "definition": "NEW.updated_at = CURRENT_TIMESTAMP"
+    },
+    {
+      "name": "update_permissions_updated_at",
+      "table": "permissions",
+      "timing": "BEFORE UPDATE",
+      "events": [
+        "UPDATE"
+      ],
+      "definition": "NEW.updated_at = CURRENT_TIMESTAMP"
+    },
+    {
+      "name": "update_model_updated_at",
+      "table": "model",
+      "timing": "BEFORE UPDATE",
+      "events": [
+        "UPDATE"
+      ],
+      "definition": "NEW.updated_at = CURRENT_TIMESTAMP"
+    },
+    {
+      "name": "update_training_updated_at",
+      "table": "training",
+      "timing": "BEFORE UPDATE",
+      "events": [
+        "UPDATE"
+      ],
+      "definition": "NEW.updated_at = CURRENT_TIMESTAMP"
+    },
+    {
+      "name": "update_prediction_updated_at",
+      "table": "prediction",
+      "timing": "BEFORE UPDATE",
+      "events": [
+        "UPDATE"
+      ],
+      "definition": "NEW.updated_at = CURRENT_TIMESTAMP"
+    },
+    {
+      "name": "update_metrics_updated_at",
+      "table": "metrics",
+      "timing": "BEFORE UPDATE",
+      "events": [
+        "UPDATE"
+      ],
+      "definition": "NEW.updated_at = CURRENT_TIMESTAMP"
+    }
+  ],
+  "generatedAt": "2026-02-16T10:45:24.894Z"
+}
