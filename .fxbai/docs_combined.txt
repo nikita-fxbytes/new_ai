@@ -1,0 +1,87 @@
+Consolidated Policy Document
+
+Governance & Priority
+This document follows a strict priority order for policy guidelines: Common Policy > Client Policy > Stack Policy Guideline.
+
+Overview / Purpose
+This document defines mandatory technical, security, and architectural rules to ensure consistent API behavior, strong security practices, scalable and maintainable architecture, and clear backend–frontend contracts.
+
+Scope
+All backend and frontend contributors must adhere to this policy.
+
+Security
+- HTTPS is mandatory for all APIs.
+- CORS must be explicitly configured to allow only whitelisted frontend origins.
+- Never expose sensitive data in URLs or query parameters.
+- Use environment variables for secrets; no hardcoded secrets in the source code.
+- Follow OWASP Top 10 security practices.
+- JWT for authentication with short-lived access tokens and long-lived refresh tokens stored in secure HttpOnly cookies.
+- Tokens must never be stored in localStorage.
+- Invalidate refresh tokens upon logout.
+- Implement role-based access control (RBAC) with permission checks at controller and guard levels.
+- No protected API should be accessible without a valid access token.
+
+Backend Guidelines
+- All business logic must reside within modules.
+- Shared logic should be placed in common or utils directories.
+- No business logic is allowed in the main.ts file.
+- One module corresponds to one business domain.
+- Each module must contain one controller and one service.
+- DTOs, entities, and interfaces must be separated within their respective directories.
+- APIs must be RESTful and resource-oriented.
+- URL format: /api/v1/<resource> using lowercase, kebab-case, and plural nouns.
+- No verbs should be included in URLs.
+- Mandatory URL-based versioning for APIs.
+- Every API must utilize a DTO for input validation.
+- No raw request body access is allowed.
+- Validation must occur before controller execution, enforcing strict typing, formats, and constraints.
+- Use global exception filters to manage errors with a standard error format.
+- Log levels must include Info, Warning, and Error; never log sensitive data.
+- Transactions are required for multi-step or critical operations.
+- Pagination is mandatory for list APIs.
+- All services must have unit tests, and controllers must have integration tests.
+- Code coverage must meet a minimum of 80%.
+- Code reviews must verify adherence to security rules, naming conventions, DTO usage, and response structure.
+
+API Standards
+- Standard Response Format: 
+  {
+    "success": true,
+    "statusCode": 200,
+    "message": "Operation successful",
+    "data": {}
+  }
+- Error Format:
+  {
+    "success": false,
+    "statusCode": 400,
+    "message": "Validation failed",
+    "errors": []
+  }
+- All inputs must use DTOs.
+- Use class-validator for validation.
+- Never trust client data; validate all inputs.
+- Responses must follow a standard schema; no raw objects returned.
+
+Code Quality & Reviews
+- File names must follow kebab-case.
+- Class names must use PascalCase.
+- Variable names must follow camelCase, with boolean variables prefixed by is, has, or can.
+- Functions must be verb-based and use camelCase.
+- All inputs must use DTOs.
+- Use try/catch for async logic and throw custom or typed errors.
+- AI-generated code must be modular, readable, linted, scalable, and maintainable.
+- Code must be predictable, with a clear separation of concerns.
+
+Testing / Release
+- Every migration must be tested.
+- Schema validation must run in CI.
+- Unit tests must mock repositories; integration tests use real DB.
+- Coverage minimum: 80%.
+
+Compliance Checklist
+- Code reviews must verify security rules, naming conventions, DTO usage, and response structure.
+- Violations must be fixed before merge.
+- Environment variables must be typed and centralized; no direct access to process.env outside config.
+
+This consolidated policy ensures a secure, scalable, maintainable, and compliant architecture for all backend and frontend contributors.

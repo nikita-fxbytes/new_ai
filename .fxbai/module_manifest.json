@@ -1,0 +1,490 @@
+{
+  "schemaVersion": "v1",
+  "projectId": "new_ai",
+  "backend": {
+    "modules": [
+      {
+        "id": "576dc3a6-ef3a-4ccc-9b37-dffa5b7be2da",
+        "name": "model",
+        "type": "api-module",
+        "stack": "backend",
+        "status": "pending",
+        "path": "server/src/modules/model",
+        "files": [],
+        "dependencies": [
+          "database",
+          "cache"
+        ],
+        "dependents": [
+          "training",
+          "prediction",
+          "metrics"
+        ],
+        "metadata": {
+          "description": "Module for managing AI models including training, prediction, and performance metrics.",
+          "version": "1.0.0",
+          "tags": [
+            "train-model",
+            "predict",
+            "get-model-metrics",
+            "list-models"
+          ]
+        },
+        "packages": {
+          "dependencies": [
+            "class-validator",
+            "class-transformer"
+          ],
+          "devDependencies": []
+        },
+        "config": {
+          "env": [
+            "MODEL_TRAINING_TIMEOUT=3600"
+          ],
+          "scripts": {}
+        },
+        "createdAt": "2026-02-16T10:43:59.212Z",
+        "updatedAt": "2026-02-16T10:43:59.212Z",
+        "generationLog": [
+          {
+            "timestamp": "2026-02-16T10:43:59.212Z",
+            "action": "created",
+            "message": "Auto-detected from blueprint (priority: high, stack: backend)"
+          }
+        ]
+      },
+      {
+        "id": "f3170efc-d805-4a4a-8865-6ce5626e7e9d",
+        "name": "training",
+        "type": "api-module",
+        "stack": "backend",
+        "status": "pending",
+        "path": "server/src/modules/training",
+        "files": [],
+        "dependencies": [
+          "model",
+          "database"
+        ],
+        "dependents": [],
+        "metadata": {
+          "description": "Module for handling the training process of AI models, including data preprocessing and parameter tuning.",
+          "version": "1.0.0",
+          "tags": [
+            "start-training",
+            "get-training-status",
+            "cancel-training"
+          ]
+        },
+        "packages": {
+          "dependencies": [
+            "bull",
+            "class-validator"
+          ],
+          "devDependencies": []
+        },
+        "config": {
+          "env": [
+            "TRAINING_QUEUE_NAME=model-training"
+          ],
+          "scripts": {}
+        },
+        "createdAt": "2026-02-16T10:43:59.212Z",
+        "updatedAt": "2026-02-16T10:43:59.212Z",
+        "generationLog": [
+          {
+            "timestamp": "2026-02-16T10:43:59.212Z",
+            "action": "created",
+            "message": "Auto-detected from blueprint (priority: high, stack: backend)"
+          }
+        ]
+      },
+      {
+        "id": "c91d31fc-60f9-45e9-a9cd-7579cc1631ff",
+        "name": "prediction",
+        "type": "api-module",
+        "stack": "backend",
+        "status": "pending",
+        "path": "server/src/modules/prediction",
+        "files": [],
+        "dependencies": [
+          "model"
+        ],
+        "dependents": [],
+        "metadata": {
+          "description": "Module for managing predictions made by AI models, including input validation and output formatting.",
+          "version": "1.0.0",
+          "tags": [
+            "make-prediction",
+            "validate-input",
+            "format-output"
+          ]
+        },
+        "packages": {
+          "dependencies": [
+            "class-validator"
+          ],
+          "devDependencies": []
+        },
+        "config": {
+          "env": [
+            "PREDICTION_TIMEOUT=300"
+          ],
+          "scripts": {}
+        },
+        "createdAt": "2026-02-16T10:43:59.212Z",
+        "updatedAt": "2026-02-16T10:43:59.212Z",
+        "generationLog": [
+          {
+            "timestamp": "2026-02-16T10:43:59.212Z",
+            "action": "created",
+            "message": "Auto-detected from blueprint (priority: high, stack: backend)"
+          }
+        ]
+      },
+      {
+        "id": "a0fdfa54-bdbf-4929-990a-03c8143fd26d",
+        "name": "metrics",
+        "type": "api-module",
+        "stack": "backend",
+        "status": "pending",
+        "path": "server/src/modules/metrics",
+        "files": [],
+        "dependencies": [
+          "model"
+        ],
+        "dependents": [
+          "dashboard"
+        ],
+        "metadata": {
+          "description": "Module for tracking and reporting performance metrics of AI models.",
+          "version": "1.0.0",
+          "tags": [
+            "log-metric",
+            "get-metrics",
+            "analyze-performance"
+          ]
+        },
+        "packages": {
+          "dependencies": [
+            "class-validator"
+          ],
+          "devDependencies": []
+        },
+        "config": {
+          "env": [
+            "METRICS_LOGGING_INTERVAL=60"
+          ],
+          "scripts": {}
+        },
+        "createdAt": "2026-02-16T10:43:59.212Z",
+        "updatedAt": "2026-02-16T10:43:59.212Z",
+        "generationLog": [
+          {
+            "timestamp": "2026-02-16T10:43:59.212Z",
+            "action": "created",
+            "message": "Auto-detected from blueprint (priority: medium, stack: backend)"
+          }
+        ]
+      },
+      {
+        "id": "315c2d3d-2a49-4acd-8700-727bf72e24b4",
+        "name": "auth",
+        "type": "api-module",
+        "stack": "backend",
+        "status": "pending",
+        "path": "server/src/modules/auth",
+        "files": [],
+        "dependencies": [
+          "database"
+        ],
+        "dependents": [],
+        "metadata": {
+          "description": "Authentication module for managing user login, registration, and JWT token handling.",
+          "version": "1.0.0",
+          "tags": [
+            "login",
+            "register",
+            "logout",
+            "refresh-token"
+          ]
+        },
+        "packages": {
+          "dependencies": [
+            "jsonwebtoken",
+            "bcrypt"
+          ],
+          "devDependencies": []
+        },
+        "config": {
+          "env": [
+            "JWT_SECRET=your_jwt_secret",
+            "JWT_EXPIRATION=1h"
+          ],
+          "scripts": {}
+        },
+        "createdAt": "2026-02-16T10:43:59.212Z",
+        "updatedAt": "2026-02-16T10:43:59.212Z",
+        "generationLog": [
+          {
+            "timestamp": "2026-02-16T10:43:59.212Z",
+            "action": "created",
+            "message": "Auto-detected from blueprint (priority: high, stack: backend)"
+          }
+        ]
+      }
+    ]
+  },
+  "frontend": {
+    "modules": [
+      {
+        "id": "083c83bd-46d0-4e26-9d1a-e24cc4ce8e14",
+        "name": "dashboard",
+        "type": "page",
+        "stack": "frontend",
+        "status": "pending",
+        "path": "client/src/pages/dashboard/index.tsx",
+        "files": [],
+        "dependencies": [
+          "api",
+          "metrics"
+        ],
+        "dependents": [],
+        "metadata": {
+          "description": "Main dashboard page for users to view model performance and initiate training or predictions.",
+          "version": "1.0.0",
+          "tags": [
+            "view-models",
+            "initiate-training",
+            "make-prediction",
+            "view-metrics"
+          ]
+        },
+        "packages": {
+          "dependencies": [
+            "axios"
+          ],
+          "devDependencies": []
+        },
+        "config": {
+          "env": [],
+          "scripts": {}
+        },
+        "createdAt": "2026-02-16T10:43:59.212Z",
+        "updatedAt": "2026-02-16T10:43:59.212Z",
+        "generationLog": [
+          {
+            "timestamp": "2026-02-16T10:43:59.212Z",
+            "action": "created",
+            "message": "Auto-detected from blueprint (priority: high, stack: frontend)"
+          }
+        ]
+      },
+      {
+        "id": "22902e95-8e70-48a4-aa7e-530fa0445158",
+        "name": "model-card",
+        "type": "component",
+        "stack": "frontend",
+        "status": "pending",
+        "path": "client/src/components/model/ModelCard.tsx",
+        "files": [],
+        "dependencies": [
+          "api"
+        ],
+        "dependents": [],
+        "metadata": {
+          "description": "Reusable component displaying AI model details including name, status, and actions.",
+          "version": "1.0.0",
+          "tags": [
+            "display-model",
+            "initiate-training",
+            "make-prediction"
+          ]
+        },
+        "packages": {
+          "dependencies": [],
+          "devDependencies": []
+        },
+        "config": {
+          "env": [],
+          "scripts": {}
+        },
+        "createdAt": "2026-02-16T10:43:59.212Z",
+        "updatedAt": "2026-02-16T10:43:59.212Z",
+        "generationLog": [
+          {
+            "timestamp": "2026-02-16T10:43:59.212Z",
+            "action": "created",
+            "message": "Auto-detected from blueprint (priority: high, stack: frontend)"
+          }
+        ]
+      },
+      {
+        "id": "01786cac-e2f6-422d-af58-7714de21a28e",
+        "name": "training-form",
+        "type": "component",
+        "stack": "frontend",
+        "status": "pending",
+        "path": "client/src/components/training/TrainingForm.tsx",
+        "files": [],
+        "dependencies": [
+          "api"
+        ],
+        "dependents": [],
+        "metadata": {
+          "description": "Form component for initiating model training with input parameters.",
+          "version": "1.0.0",
+          "tags": [
+            "input-parameters",
+            "submit-training"
+          ]
+        },
+        "packages": {
+          "dependencies": [
+            "formik",
+            "yup"
+          ],
+          "devDependencies": []
+        },
+        "config": {
+          "env": [],
+          "scripts": {}
+        },
+        "createdAt": "2026-02-16T10:43:59.212Z",
+        "updatedAt": "2026-02-16T10:43:59.212Z",
+        "generationLog": [
+          {
+            "timestamp": "2026-02-16T10:43:59.212Z",
+            "action": "created",
+            "message": "Auto-detected from blueprint (priority: high, stack: frontend)"
+          }
+        ]
+      },
+      {
+        "id": "7c86a815-124c-4057-b0b8-1e269e346bd4",
+        "name": "prediction-form",
+        "type": "component",
+        "stack": "frontend",
+        "status": "pending",
+        "path": "client/src/components/prediction/PredictionForm.tsx",
+        "files": [],
+        "dependencies": [
+          "api"
+        ],
+        "dependents": [],
+        "metadata": {
+          "description": "Form component for making predictions with the AI model.",
+          "version": "1.0.0",
+          "tags": [
+            "input-data",
+            "submit-prediction"
+          ]
+        },
+        "packages": {
+          "dependencies": [
+            "formik",
+            "yup"
+          ],
+          "devDependencies": []
+        },
+        "config": {
+          "env": [],
+          "scripts": {}
+        },
+        "createdAt": "2026-02-16T10:43:59.212Z",
+        "updatedAt": "2026-02-16T10:43:59.212Z",
+        "generationLog": [
+          {
+            "timestamp": "2026-02-16T10:43:59.212Z",
+            "action": "created",
+            "message": "Auto-detected from blueprint (priority: high, stack: frontend)"
+          }
+        ]
+      }
+    ]
+  },
+  "generatedAt": "2026-02-16T10:43:46.210Z",
+  "lastModifiedAt": "2026-02-16T10:43:46.210Z",
+  "dependencyGraph": {
+    "576dc3a6-ef3a-4ccc-9b37-dffa5b7be2da": [
+      "database",
+      "cache"
+    ],
+    "f3170efc-d805-4a4a-8865-6ce5626e7e9d": [
+      "576dc3a6-ef3a-4ccc-9b37-dffa5b7be2da",
+      "database"
+    ],
+    "c91d31fc-60f9-45e9-a9cd-7579cc1631ff": [
+      "576dc3a6-ef3a-4ccc-9b37-dffa5b7be2da"
+    ],
+    "a0fdfa54-bdbf-4929-990a-03c8143fd26d": [
+      "576dc3a6-ef3a-4ccc-9b37-dffa5b7be2da"
+    ],
+    "315c2d3d-2a49-4acd-8700-727bf72e24b4": [
+      "database"
+    ],
+    "083c83bd-46d0-4e26-9d1a-e24cc4ce8e14": [
+      "api",
+      "a0fdfa54-bdbf-4929-990a-03c8143fd26d"
+    ],
+    "22902e95-8e70-48a4-aa7e-530fa0445158": [
+      "api"
+    ],
+    "01786cac-e2f6-422d-af58-7714de21a28e": [
+      "api"
+    ],
+    "7c86a815-124c-4057-b0b8-1e269e346bd4": [
+      "api"
+    ]
+  },
+  "codeStyle": {
+    "naming": {
+      "files": "kebab-case",
+      "classes": "PascalCase",
+      "functions": "camelCase",
+      "constants": "UPPER_SNAKE_CASE"
+    },
+    "imports": {
+      "order": [
+        "builtin",
+        "external",
+        "internal",
+        "parent",
+        "sibling",
+        "index"
+      ],
+      "pathAliases": {
+        "@app/*": "src/*",
+        "@shared/*": "src/shared/*",
+        "@modules/*": "src/modules/*"
+      }
+    },
+    "formatting": {
+      "indentSize": 2,
+      "useTabs": false,
+      "singleQuote": true,
+      "trailingComma": "all",
+      "semicolons": true
+    }
+  },
+  "hooks": {
+    "preGenerate": [],
+    "postGenerate": [],
+    "onError": []
+  },
+  "statistics": {
+    "totalModules": 9,
+    "totalFiles": 0,
+    "modulesByType": {
+      "api-module": 5,
+      "page": 1,
+      "component": 3
+    },
+    "modulesByStatus": {
+      "pending": 9
+    }
+  },
+  "protectedBranches": [
+    "main",
+    "master"
+  ]
+}
